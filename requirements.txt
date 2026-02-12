@@ -1,0 +1,11 @@
+# Robot Framework core
+robotframework>=6.1.1,<9.0.0
+
+# Browser library (Playwright-backed)
+robotframework-browser>=19.0.0
+
+# Assertion engine
+robotframework-assertion-engine>=4.0.0,<5.0.0
+
+# Optional: enhanced logging and reporting
+robotframework-pabot>=2.18.0

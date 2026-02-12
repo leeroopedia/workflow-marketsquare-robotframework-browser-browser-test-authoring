@@ -1,0 +1,37 @@
+# Browser Test Configuration
+# ===========================
+# Central configuration for browser test execution.
+
+# Browser settings
+browser:
+  type: chromium          # Options: chromium, firefox, webkit
+  headless: true          # Run without visible browser window
+  slow_mo: 0              # Slow down operations by N milliseconds (useful for debugging)
+  timeout: 10000          # Global keyword timeout in milliseconds
+  retry_assertions_for: 1000  # Retry assertions for N milliseconds
+
+# Context settings
+context:
+  viewport:
+    width: 1280
+    height: 720
+  locale: en-US
+  ignore_https_errors: false
+  java_script_enabled: true
+  accept_downloads: true
+
+# Test execution settings
+execution:
+  log_level: INFO         # Options: TRACE, DEBUG, INFO, WARN, ERROR
+  auto_closing_level: TEST  # Options: TEST, SUITE, MANUAL
+  strict_mode: true       # Enforce single-element selector matching
+  run_on_failure: "Take Screenshot  fail-screenshot-{index}"
+
+# Environment-specific URLs
+environments:
+  local:
+    base_url: http://localhost:3000
+  staging:
+    base_url: https://staging.example.com
+  production:
+    base_url: https://www.example.com
